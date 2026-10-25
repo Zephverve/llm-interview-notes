@@ -90,7 +90,8 @@
   }
 
   function initQuiz(app) {
-    var countSelect = app.querySelector("#quiz-count");
+    var countGroup = app.querySelector("#quiz-count-options");
+    var countButtons = countGroup ? countGroup.querySelectorAll("[data-count]") : [];
     var categorySelect = app.querySelector("#quiz-category");
     var refreshButton = app.querySelector("#quiz-refresh");
     var todayButton = app.querySelector("#quiz-today");
@@ -99,6 +100,9 @@
     var dateBadge = app.querySelector("#quiz-date");
     var poolLabel = app.querySelector("#quiz-pool");
     var progressLabel = app.querySelector("#quiz-progress");
+    var progressBar = app.querySelector("#quiz-progress-bar");
+    var progressTrack = app.querySelector("#quiz-progress-track");
+    var heroTotal = app.querySelector("#quiz-hero-total");
     var loading = app.querySelector("#quiz-loading");
     var list = app.querySelector("#quiz-list");
     var dataUrl = app.getAttribute("data-src");
@@ -107,11 +111,43 @@
       data: null,
       date: localDateKey(),
       category: "all",
-      count: parseInt(countSelect.value, 10) || 10,
+      count: getActiveCount(),
       batch: 0,
       selected: [],
       revealed: {},
     };
+
+    function getActiveCount() {
+      var active = countGroup
+        ? countGroup.querySelector(".quiz-segmented__item.is-active")
+        : null;
+      return parseInt(active ? active.getAttribute("data-count") : "10", 10) || 10;
+    }
+
+    function setActiveCount(count) {
+      if (!countGroup) {
+        return;
+      }
+      for (var i = 0; i < countButtons.length; i += 1) {
+        var active = parseInt(countButtons[i].getAttribute("data-count"), 10) === count;
+        countButtons[i].classList.toggle("is-active", active);
+        countButtons[i].setAttribute("aria-pressed", active ? "true" : "false");
+      }
+    }
+
+    function setToggleLabel(button, reveal) {
+      if (!button) {
+        return;
+      }
+      var label = button.querySelector(".quiz-toggle__label");
+      if (label) {
+        label.textContent = reveal ? "收起答案" : "查看答案";
+      } else {
+        button.textContent = reveal ? "隐藏答案" : "显示答案";
+      }
+      button.classList.toggle("is-open", reveal);
+      button.setAttribute("aria-expanded", reveal ? "true" : "false");
+    }
 
     function categoryName(id) {
       for (var i = 0; i < state.data.categories.length; i += 1) {
@@ -141,13 +177,20 @@
       dateBadge.textContent = state.date + " · " + mode;
       var suffix = state.selected.length < state.count ? "（题库不足）" : "";
       poolLabel.textContent =
-        "当前分类 " + poolSize + " 道 · 本次 " + state.selected.length + " 道" + suffix;
+        "题库 " + poolSize + " 道 · 本次 " + state.selected.length + " 道" + suffix;
     }
 
     function updateProgress() {
       var total = state.selected.length;
       var seen = Object.keys(state.revealed).length;
       progressLabel.textContent = "已看 " + seen + " / " + total;
+      var percent = total ? Math.round((seen / total) * 100) : 0;
+      if (progressBar) {
+        progressBar.style.width = percent + "%";
+      }
+      if (progressTrack) {
+        progressTrack.setAttribute("aria-valuenow", String(percent));
+      }
       revealAllButton.disabled = total === 0 || seen >= total;
       hideAllButton.disabled = seen === 0;
     }
@@ -158,7 +201,7 @@
         return false;
       }
       answer.innerHTML =
-        '<div class="quiz-answer-label">参考答案</div>' +
+        '<div class="quiz-answer-label">参考答案 <span>ANSWER</span></div>' +
         state.selected[index].answerHtml;
       answer.setAttribute("data-loaded", "1");
       return true;
@@ -190,19 +233,23 @@
           escapeHtml(item.topic) +
           "</span>" +
           "</div>" +
+          '<span class="quiz-source">来源 · ' +
+          escapeHtml(item.sourceTitle) +
+          "</span>" +
           "</div>" +
           '<div class="quiz-question">' +
           item.questionHtml +
           "</div>" +
           '<div class="quiz-card__actions">' +
-          '<button type="button" class="quiz-button quiz-toggle" data-index="' +
+          '<button type="button" class="quiz-toggle" data-index="' +
           index +
           '" aria-expanded="false" aria-controls="' +
           answerId +
-          '">显示答案</button>' +
-          '<span class="quiz-source">来源：' +
-          escapeHtml(item.sourceTitle) +
-          "</span>" +
+          '">' +
+          '<span class="quiz-toggle__label">查看答案</span>' +
+          '<span class="quiz-toggle__icon" aria-hidden="true">↓</span>' +
+          "</button>" +
+          '<span class="quiz-card__hint">先想 30 秒</span>' +
           "</div>" +
           '<div class="quiz-answer" id="' +
           answerId +
@@ -245,8 +292,7 @@
         var newlyFilled = fillAnswer(card, index);
         answer.hidden = false;
         card.classList.add("is-revealed");
-        button.textContent = "隐藏答案";
-        button.setAttribute("aria-expanded", "true");
+        setToggleLabel(button, true);
         state.revealed[index] = true;
         if (newlyFilled) {
           typesetMath(answer);
@@ -254,8 +300,7 @@
       } else {
         answer.hidden = true;
         card.classList.remove("is-revealed");
-        button.textContent = "显示答案";
-        button.setAttribute("aria-expanded", "false");
+        setToggleLabel(button, false);
         delete state.revealed[index];
       }
       updateProgress();
@@ -276,14 +321,12 @@
           fillAnswer(card, i);
           answer.hidden = false;
           card.classList.add("is-revealed");
-          button.textContent = "隐藏答案";
-          button.setAttribute("aria-expanded", "true");
+          setToggleLabel(button, true);
           state.revealed[i] = true;
         } else {
           answer.hidden = true;
           card.classList.remove("is-revealed");
-          button.textContent = "显示答案";
-          button.setAttribute("aria-expanded", "false");
+          setToggleLabel(button, false);
           delete state.revealed[i];
         }
       }
@@ -300,19 +343,28 @@
           escapeHtml(category.id) +
           '">' +
           escapeHtml(category.name) +
-          "（" +
-          category.count +
-          "）</option>"
+          "</option>"
         );
       });
       categorySelect.innerHTML = options.join("");
       categorySelect.value = state.category;
     }
 
-    countSelect.addEventListener("change", function () {
-      state.count = parseInt(countSelect.value, 10) || 10;
-      pick();
-    });
+    if (countGroup) {
+      countGroup.addEventListener("click", function (event) {
+        var button = event.target.closest("[data-count]");
+        if (!button || !countGroup.contains(button)) {
+          return;
+        }
+        var count = parseInt(button.getAttribute("data-count"), 10);
+        if (!count) {
+          return;
+        }
+        setActiveCount(count);
+        state.count = count;
+        pick();
+      });
+    }
 
     categorySelect.addEventListener("change", function () {
       state.category = categorySelect.value || "all";
@@ -364,7 +416,10 @@
         }
         state.data = data;
         state.category = "all";
-        state.count = parseInt(countSelect.value, 10) || 10;
+        state.count = getActiveCount();
+        if (heroTotal) {
+          heroTotal.textContent = data.total;
+        }
         fillCategorySelect();
         loading.hidden = true;
         pick();
