@@ -10,14 +10,14 @@
 - **项目导向**：单独用一章拆解项目深挖，覆盖训练、SFT、RL、推理、RAG、Agent、多模态、评测八类项目。
 - **进阶深度**：PPO/DPO/GRPO 推导、显存与容量计算、上下文工程、Harness/HITL/ACL，以及 2026 下半年新增的 Gated DeltaNet、DSA/CSA/HCA、mHC、Muon、FP4 QAT、OPD、GenRM、Agentic RL 等考点。
 - **可练习**：含手撕代码题、系统设计题、90 秒答题框架和数字口径清单。
-- **可随机背题**：站点新增“背题库”，每天按日期从 443 道题中随机抽题，支持 5/10/20/30 道、分类筛选、答案折叠和“换一批”。
-- **规模**：29 篇正文 + 背题库、约 600 个题目/追问、200 条术语，另附公式速查与公开来源链接。
+- **可随机背题**：站点“背题库”每天按日期从 496 道题中随机抽题，支持 5/10/20/30 道、分类筛选、答案折叠和“换一批”。
+- **规模**：32 篇正文 + 背题库、约 700 个题目/追问、200 条术语，另附公式速查与公开来源链接。
 
-> 当前版本：2026-12。本次在 2026-10 版本基础上升级背题库 UI，并新增 57 道可抽题：算法 +10、应用 +8、系统设计 +2、真实面经 +30、项目 +4、手撕 +3。大模型领域迭代很快，具体模型规格、价格、榜单请以官方文档和原始论文为准。资料中的数字均标注“量级/估算”，用于建立直觉，不作为工程验收依据。
+> 当前版本：2026-12 末。本次新增 3 篇进阶专题（多模态与生成式模型、Agent 前沿：Coding Agent/协议/自进化、AI Infra 与 GPU 系统），并新增 53 道可抽题：算法 +15、应用 +15、系统设计 +3、真实面经 +16、手撕 +4；项目深挖维持 28 道可抽题与 161 条编号追问。此前版本已升级背题库 UI 并补齐 2026 下半年 57 题。大模型领域迭代很快，具体模型规格、价格、榜单请以官方文档和原始论文为准。资料中的数字均标注“量级/估算”，用于建立直觉，不作为工程验收依据。
 
 ## 2026 面试在考什么
 
-根据公开面经与题库的整理，近两年有三个明显变化，2026 下半年又出现四个技术信号：
+根据公开面经与题库的整理，近两年有三个明显变化，2026 下半年以来又出现五个技术信号：
 
 1. **从“背定义”到“推公式 + 算账”**：RoPE 要能推相对位置，SwiGLU 要能算 $8d/3$，KV Cache 要能现场估显存，分布式要能给 70B 配并行。
 2. **从“技术点”到“项目数字”**：几乎每道概念题后面都会接“你们具体怎么做的、效果怎么量化、失败 case 怎么定位”。
@@ -26,6 +26,7 @@
 5. **训练更省更稳**：mHC 残差约束、Muon 矩阵优化器、FP4 QAT、OPD 同策略蒸馏、GenRM 生成式奖励模型；面试从“背公式”转向“为什么能省、代价是什么、数字来自哪里”。
 6. **Agentic RL 工程化**：多轮 rollout、执行沙箱、可验证奖励与 verifier、信用分配和防 reward hacking，强调可复现实验而非只看 reward 曲线。
 7. **长程 Agent 可靠性**：Skill/MCP 治理、checkpoint 与幂等恢复、记忆生命周期、验证器闭环、pass^k、评测污染和成本；回答要能把质量、成本、安全一起量化。
+8. **2026 年末前沿补强**：Coding Agent 从“会写代码”转向仓库级可靠交付（上下文衰老、索引新鲜度、沙箱权限、测试反作弊）；Agent 协议边界（MCP/A2A/ACP/ANP/Skill）与自进化快慢环；Agentic RL 的 GAE/clip vs KL、GRPO 熵坍塌与 loss=0、DAPO/DSPO、多轮 reward、压缩后信用分配和 reward hacking；多模态侧的视觉 token 融合、VLM 幻觉、高分辨率视觉 token 预算与 4K 图像差异包围框。
 
 对应地，本资料把“基础文档”和“进阶专题/题库”分开：先用基础文档建立框架，再用题库和项目章节做面试表达训练。
 
@@ -64,12 +65,12 @@
 ├── 05-产品与落地/
 │   └── 01-场景选型与落地方案.md
 ├── 06-面试题库/
-│   ├── 01-算法岗高频问答.md               # 95 题，按八组编排（含 2026 H2 新增专题）
-│   ├── 02-应用岗高频问答.md               # 73 题，含 2026 H2 Agent 工程新增
-│   ├── 03-系统设计题.md                   # 10 个端到端设计，含容量估算
-│   ├── 04-真实面经高频题.md               # 222 个问法，含 2026 H2 新增 30 题
-│   ├── 05-项目深挖与追问.md               # 8 类项目、161 条编号追问与答辩示例
-│   └── 06-手撕代码题.md                   # 15 类，含 GRPO/Gated DeltaNet/DPO
+│   ├── 01-算法岗高频问答.md               # 110 题，按九组编排（含多模态/生成式与对齐进阶）
+│   ├── 02-应用岗高频问答.md               # 88 题，含 2026 H2 工程新增与年末 Agent 前沿补充
+│   ├── 03-系统设计题.md                   # 13 个端到端设计，含容量估算
+│   ├── 04-真实面经高频题.md               # 238 个问法，含 2026 H2 新增 30 题与年末 16 题
+│   ├── 05-项目深挖与追问.md               # 8 类项目、28 道背题、161 条编号追问与答辩示例
+│   └── 06-手撕代码题.md                   # 19 类，含 GRPO/Gated DeltaNet/DPO/稳定 Softmax/CLIP/Beam Search/图像差异
 ├── 07-速查/
 │   ├── 01-公式与数字速查.md
 │   └── 02-术语中英对照.md                 # 200 条
@@ -78,7 +79,10 @@
     ├── 02-分布式训练与显存计算.md         # 显存账、ZeRO、3D 并行、70B 算例
     ├── 03-推理系统与容量规划.md           # Roofline、PagedAttention、容量算例
     ├── 04-上下文工程与Agent工程.md        # Harness/Skill/MCP/HITL/ACL/记忆
-    └── 05-评测与实验设计.md               # 污染检测、LLM-judge、RAG/Agent 评测、A/B
+    ├── 05-评测与实验设计.md               # 污染检测、LLM-judge、RAG/Agent 评测、A/B
+    ├── 06-多模态与生成式模型专题.md       # VLM/CLIP/扩散/Flow Matching/视频/语音/世界模型
+    ├── 07-Agent前沿专题：Coding Agent、协议与自进化.md  # 仓库级 Coding Agent、Agent 协议、自进化闭环、Agentic RL
+    └── 08-AI Infra与GPU系统专题.md        # GPU/roofline、CUDA/Triton、精度、通信、推理服务与故障排查
 ```
 
 ## 四条学习路径
@@ -94,13 +98,15 @@
 | 第 5 周 | `06-面试题库/01、04、05` | 高频题 + 项目深挖 + 数字口径 |
 | 第 6 周 | `06-面试题库/06` + `07-速查` + 模拟面试 | 手撕、速查、限时表达 |
 
+> 方向加读：多模态/AIGC 加 `08-进阶专题/06`；AI Infra/推理加 `08-进阶专题/08`（第 4–5 周穿插）；Agent 算法/后训练加 `08-进阶专题/07` 与 `01` 的 DAPO/GSPO 部分。
+
 ### 路径 B：应用开发岗（RAG / Agent）
 
 | 阶段 | 内容 | 目标 |
 | --- | --- | --- |
 | 第 1 周 | `01-基础理论/01、02` + `03-推理与部署/01` | 理解模型边界、延迟与成本来源 |
 | 第 2 周 | `04-应用开发` 全部 | 设计 RAG/Agent 链路，讲清评估与失败模式 |
-| 第 3 周 | `08-进阶专题/04` + `04-应用开发/02` | 上下文工程、Harness、MCP、HITL、ACL |
+| 第 3 周 | `08-进阶专题/04、07` + `04-应用开发/02` | 上下文工程、Harness、Coding Agent、协议、自进化与 HITL/ACL |
 | 第 4 周 | `05-产品与落地` + `06-面试题库/03` | 场景选型、容量估算、系统设计 |
 | 第 5 周 | `06-面试题库/02、04、05` + `07-速查` + `08-进阶专题/05` | 应用题、项目追问、成本与评测口径 |
 
@@ -122,31 +128,33 @@
 | D3 | `08-进阶专题/03、04`，练容量规划与上下文工程 |
 | D4 | `06-面试题库/05`，把自己的项目逐题过一遍 |
 | D5 | `06-面试题库/01 或 02`，每题 90 秒口述 |
-| D6 | `06-面试题库/06` 手写 MHA/LoRA/GRPO/DPO/ReAct |
+| D6 | `06-面试题库/06` 手写 MHA/LoRA/GRPO/DPO/ReAct（含稳定 Softmax、CLIP 损失、Beam Search、图像差异） |
 | D7 | `07-速查` + 模拟面试 + 自我介绍/反问 |
+
+> 7 天冲刺按目标岗位选读：多模态/AIGC 把 `08-进阶专题/06` 放在 D3；Coding Agent/Agent 平台把 `08-进阶专题/07` 放在 D3；AI Infra/推理加速把 `08-进阶专题/08` 放在 D2。时间不够时优先读对应题库与手撕。
 
 ## 按面试轮次准备
 
 | 轮次 | 重点文档 | 练习 |
 | --- | --- | --- |
 | 一面（基础+项目） | `01`、`02-03/04`、`03-01`、`06-01/02` | 公式口述、项目 90 秒版 |
-| 二面（深度+场景） | `08-01/02/03/05`、`06-04/05` | 白板推导、项目数字拷打、评测口径 |
-| 三面（架构+判断） | `05`、`06-03`、`08-04` | 系统设计、取舍与风险 |
+| 二面（深度+场景） | `08-01/02/03/05`、`06-04/05`；多模态/Agent/AI Infra 方向加 `08-06/07/08` | 白板推导、项目数字拷打、评测口径 |
+| 三面（架构+判断） | `05`、`06-03`、`08-04、07` | 系统设计、取舍与风险 |
 | 主管面 | `00`、`05` | 业务价值、优先级、复盘 |
 | HR 面 | `00` | 动机、规划、薪资、稳定性 |
 
 ## 题库怎么用
 
-资料里有六类题库，定位不同，不要重复刷：
+资料里有六类题库、共 496 道可抽题，定位不同，不要重复刷：
 
 | 文档 | 定位 | 用法 |
 | --- | --- | --- |
-| `06-01 算法岗高频问答` | 系统覆盖 95 个算法考点 | 第一遍查漏，第二遍口述 |
-| `06-02 应用岗高频问答` | 系统覆盖 73 个应用考点 | 结合项目讲，不要只背定义 |
-| `06-04 真实面经高频题` | 222 个公开面经问法 + 趋势，含 2026 H2 新增题单 | 面试前 3 天快速扫，按频次排优先级 |
-| `06-05 项目深挖与追问` | 8 类项目、161 条编号追问与答辩示例 | 每个项目至少过 20 题，准备失败案例 |
-| `06-06 手撕代码题` | 15 类模型/Agent 特色手撕 | 手写一遍，重点记维度和边界 |
-| `06-03 系统设计题` | 10 个端到端设计 | 白板练 3 个，控制 30–40 分钟 |
+| `06-01 算法岗高频问答` | 系统覆盖 110 个算法考点（含多模态/生成式与对齐进阶 15 题） | 第一遍查漏，第二遍口述 |
+| `06-02 应用岗高频问答` | 系统覆盖 88 个应用考点（含 2026 年末 Agent 前沿 15 题） | 结合项目讲，不要只背定义 |
+| `06-04 真实面经高频题` | 238 个公开面经问法 + 趋势，含 2026 H2 30 题与年末 16 题 | 面试前 3 天快速扫，按频次排优先级 |
+| `06-05 项目深挖与追问` | 8 类项目、28 道可抽题、161 条编号追问与答辩示例 | 每个项目至少过 20 题，准备失败案例 |
+| `06-06 手撕代码题` | 19 类模型/Agent 特色手撕与通用清单 | 手写一遍，重点记维度、数值稳定和边界 |
+| `06-03 系统设计题` | 13 个端到端设计（含 Coding Agent、Deep Research、实时语音） | 白板练 3 个，控制 30–40 分钟 |
 
 建议节奏：
 
@@ -162,13 +170,23 @@
 - [牛客：同花顺 50 道大模型高频题](https://www.nowcoder.com/discuss/623302148641611776)
 - [牛客：2025–26 阿里系算法面经整理](https://www.nowcoder.com/discuss/848942791164981248)
 - [牛客：大模型算法工程师面试题汇总](https://www.nowcoder.com/discuss/645706098464301056)
-- [datawhale hello-agents 面试总结](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-%E9%9D%A2%E8%AF%95%E9%97%AE%E9%A2%98%E6%80%BB%E7%BB%93.md)
-- [wdndev/llm_interview_note](https://github.com/wdndev/llm_interview_note)
+- [datawhale hello-agents 面试总结](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-%E9%9D%A2%E8%AF%95%E9%97%AE%E9%A2%98%E6%80%BB%E7%BB%93.md)（仓库约 91k★，2026-12）
+- [wdndev/llm_interview_note](https://github.com/wdndev/llm_interview_note)（约 15k★，2026-12）
+- [adongwanai/AgentGuide](https://github.com/adongwanai/AgentGuide)（约 13k★，2026-12-22；2026 前沿面试指南：Coding Agent、自进化、AI Infra 与多模态）
+- [liguodongiot/llm-action](https://github.com/liguodongiot/llm-action)（约 25k★，2026-12-22；LLM 训练/推理/AI Infra 资料索引）
+- [WeThinkIn/AIGC-Interview-Book](https://github.com/WeThinkIn/AIGC-Interview-Book)（约 5.5k★，2026-12-22；AIGC、图像/视频、多模态与 Agent 面试资料）
+- [datawhalechina/how-agentic](https://github.com/datawhalechina/how-agentic)（约 2.2k★，2026-12-22；2026-12 新教程：Agent Loop/Harness、记忆、自进化与 Agent Infra）
+- [KalyanKS-NLP/LLM-Interview-Questions-and-Answers-Hub](https://github.com/KalyanKS-NLP/LLM-Interview-Questions-and-Answers-Hub)（约 1.1k★，2026-12-22；111 道英文 LLM/RAG/Agent/RLHF 问答题）
 - [面灵 AI：265 道大模型/Agent 真题（2026）](https://www.mianlingai.com/topics/llm-agent-interview-questions-2026)
 - [吴师兄：大模型项目面试题](https://www.wushixiongai.com/llms.txt)
 - [LLM180](https://github.com/dl-m9/LLM180)
 - [小林coding：530+ 题](https://zhuanlan.zhihu.com/p/1977429611001439798)
 - [牛客：淘天/快手 Agent 面经](https://www.nowcoder.com/feed/main/detail/d037bc61e2cf48d986c84e6cf8ed5870)
+- [面灵 AI：腾讯 WXG 大模型算法岗三面：RL 理论连环追问](https://mj.mianlingai.com/interview/tencent-wxg-llm-algorithm-third-round-939623725480136704)（2026-10，页面标注来源牛客）
+- [Agent Journey：腾讯大模型算法岗一二面：Agentic RL、PPO/GRPO 与 DeepSeek V4](https://agent-journey.cn/interview/tencent-ai-7)（2026-08 原帖，2026-10 更新）
+- [AtomGit/CSDN 转载：2026 大厂大模型/Agent 面试题](https://gitcode.csdn.net/6a236d7b662f9a54cb7a2bf1.html)（2026-06，页面显示 2201 次浏览）
+
+> 仓库 star 数为 shields.io 公开接口在 2026-12-22 左右的约数，仅用于说明资料体量与覆盖方向，不代表质量排名；所有答案均为原创整理，不复制外部原文。
 
 2026 下半年新增题参考的公开技术报告与模型卡：
 
@@ -176,6 +194,7 @@
 - [Gated Delta Networks: Improving Mamba2 with Delta Rule（arXiv:2412.06464）](https://arxiv.org/abs/2412.06464)
 - [NVIDIA：Develop Native Multimodal Agents with Qwen3.5 VLM（2026-02-27）](https://developer.nvidia.com/blog/develop-native-multimodal-agents-with-qwen3-5-vlm-using-nvidia-gpu-accelerated-endpoints/)
 - [Keller Jordan：Muon optimizer notes](https://kellerjordan.github.io/posts/muon/)
+- 多模态/生成与 RL 理论原始论文：CLIP（arXiv:2103.00020）、DDPM（arXiv:2006.11239）、Latent Diffusion（arXiv:2112.10752）、Flow Matching（arXiv:2210.02747）、DSPO（arXiv:2510.09255）；完整出处见三篇新专题文末。
 
 > 频次与“公司标签”仅作方向参考，样本有限，不代表任何公司的完整题库。面试请以目标岗位 JD 与最新公告为准。
 

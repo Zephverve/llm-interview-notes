@@ -364,8 +364,8 @@ def parse_coding(
             if match:
                 number = int(match.group(1))
                 title = match.group(2).strip()
-                # 第 16 节是答题模板，不是可抽的题目；第 15 节是通用题清单。
-                if number <= 15:
+                # 第 20 节是答题模板，不是可抽的题目；1–19 节进入题库（第 19 节是通用题清单）。
+                if number <= 19:
                     current_title = title
             continue
         if current_title is not None:

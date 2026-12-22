@@ -10,7 +10,7 @@ hide:
   <h1>背题库</h1>
   <p class="quiz-lead">每天从 <strong>算法岗、应用岗、系统设计、真实面经、项目深挖、手撕代码</strong> 六类题库随机抽题。先作答，再展开参考答案。<span class="quiz-lead__note">同一天、同一分类下题目固定，点“换一批”会重新抽题。</span></p>
   <div class="quiz-hero-stats">
-    <span><strong id="quiz-hero-total">443</strong> 道题</span>
+    <span><strong id="quiz-hero-total">496</strong> 道题</span>
     <span><strong>6</strong> 大分类</span>
     <span><strong>每日</strong> 随机</span>
     <span><strong>答案</strong> 折叠</span>
